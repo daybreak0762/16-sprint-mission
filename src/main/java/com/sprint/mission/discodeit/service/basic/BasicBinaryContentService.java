@@ -11,9 +11,12 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class BasicBinaryContentService implements BinaryContentService {
@@ -28,6 +31,9 @@ public class BasicBinaryContentService implements BinaryContentService {
     String fileName = request.fileName();
     byte[] bytes = request.bytes();
     String contentType = request.contentType();
+
+    log.debug("바이너리 컨텐츠 생성 요청: fileName={}, contentType={}",
+            fileName, contentType);
     BinaryContent binaryContent = new BinaryContent(
         fileName,
         (long) bytes.length,
@@ -36,6 +42,8 @@ public class BasicBinaryContentService implements BinaryContentService {
     binaryContentRepository.save(binaryContent);
     binaryContentStorage.put(binaryContent.getId(), bytes);
 
+    log.info("메세지 생성 성공: contentId={}, fileName={}",
+            binaryContent.getId(), binaryContent.getFileName());
     return binaryContentMapper.toDto(binaryContent);
   }
 
@@ -57,9 +65,12 @@ public class BasicBinaryContentService implements BinaryContentService {
   @Transactional
   @Override
   public void delete(UUID binaryContentId) {
+    log.debug("바이너리 컨텐츠 삭제 요청: binaryContentId={}", binaryContentId);
     if (!binaryContentRepository.existsById(binaryContentId)) {
+      log.warn("바이너리 컨텐치 삭세 실패 -> 존재하지 않는 바이너리 컨텐츠: binaryContentId={}", binaryContentId);
       throw new NoSuchElementException("BinaryContent with id " + binaryContentId + " not found");
     }
     binaryContentRepository.deleteById(binaryContentId);
+    log.info("바이너리 컨텐츠 삭제 성공: binaryContentId={}", binaryContentId);
   }
 }
