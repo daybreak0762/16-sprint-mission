@@ -17,9 +17,12 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class BasicChannelService implements ChannelService {
@@ -36,9 +39,13 @@ public class BasicChannelService implements ChannelService {
   public ChannelDto create(PublicChannelCreateRequest request) {
     String name = request.name();
     String description = request.description();
+
+    log.debug("Public 채널 생성 요청: name={}, decription={}", name, description);
     Channel channel = new Channel(ChannelType.PUBLIC, name, description);
 
     channelRepository.save(channel);
+    log.info("Public 채널 생성 완료: id={}, name={}, description={}",
+            channel.getId(), channel.getName(), channel.getDescription());
     return channelMapper.toDto(channel);
   }
 
@@ -46,6 +53,8 @@ public class BasicChannelService implements ChannelService {
   @Override
   public ChannelDto create(PrivateChannelCreateRequest request) {
     Channel channel = new Channel(ChannelType.PRIVATE, null, null);
+    log.debug("Private 채널 성성 요청: participantCount={}, participantId{}",
+            request.participantIds().size(), request.participantIds());
     channelRepository.save(channel);
 
     List<ReadStatus> readStatuses = userRepository.findAllById(request.participantIds()).stream()
@@ -53,6 +62,7 @@ public class BasicChannelService implements ChannelService {
         .toList();
     readStatusRepository.saveAll(readStatuses);
 
+    log.info("Private 채널 생성 완료: id={}, participantCount={}", channel.getId(), readStatuses.size());
     return channelMapper.toDto(channel);
   }
 
@@ -84,20 +94,28 @@ public class BasicChannelService implements ChannelService {
   public ChannelDto update(UUID channelId, PublicChannelUpdateRequest request) {
     String newName = request.newName();
     String newDescription = request.newDescription();
+    log.debug("채널 수정 요청: channelId={}, newName={}, newDescription={}",
+            channelId, request.newName(), request.newDescription());
     Channel channel = channelRepository.findById(channelId)
-        .orElseThrow(
-            () -> new NoSuchElementException("Channel with id " + channelId + " not found"));
+        .orElseThrow(() -> {
+              log.warn("채널 삭제 실패 -> 존재하지 않는 채널 아이디: channelId={}", channelId);
+              return new NoSuchElementException("Channel with id " + channelId + " not found");
+            });
     if (channel.getType().equals(ChannelType.PRIVATE)) {
       throw new IllegalArgumentException("Private channel cannot be updated");
     }
     channel.update(newName, newDescription);
+    log.info("채널 수정 성공: channlId={}, name={}, description={}",
+            channelId, channel.getName(), channel.getDescription());
     return channelMapper.toDto(channel);
   }
 
   @Transactional
   @Override
   public void delete(UUID channelId) {
+    log.debug("채널 삭제 요청: channelId={}", channelId);
     if (!channelRepository.existsById(channelId)) {
+      log.warn("채널 삭제 실패 -> 존재하지 않는 채널 아이디: channelId={}", channelId);
       throw new NoSuchElementException("Channel with id " + channelId + " not found");
     }
 
@@ -105,5 +123,6 @@ public class BasicChannelService implements ChannelService {
     readStatusRepository.deleteAllByChannelId(channelId);
 
     channelRepository.deleteById(channelId);
+    log.info("채널 삭제 완료: channelId={}", channelId);
   }
 }

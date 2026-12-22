@@ -135,7 +135,8 @@ public class BasicUserService implements UserService {
         String newPassword = userUpdateRequest.newPassword();
         user.update(newUsername, newEmail, newPassword, nullableProfile);
 
-        log.info("사용자 수정 완료: id={}, username={}, email={}", user.getId(), user.getUsername(), user.getEmail());
+        log.info("사용자 수정 완료: id={}, username={}, email={}",
+                user.getId(), user.getUsername(), user.getEmail());
         return userMapper.toDto(user);
     }
 
@@ -149,6 +150,6 @@ public class BasicUserService implements UserService {
         }
 
         userRepository.deleteById(userId);
-        log.info("사용자 삭제 완료: userId", userId);
+        log.info("사용자 삭제 완료: userId={}", userId);
     }
 }
