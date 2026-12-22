@@ -1,4 +1,4 @@
-package com.sprint.mission.discodeit.exception.member;
+package com.sprint.mission.discodeit.exception.user;
 
 import com.sprint.mission.discodeit.exception.ErrorCode;
 
