@@ -23,6 +23,6 @@ public class DiscodeitException extends RuntimeException {
         super(errorCode.getMessage());
         this.timestamp = Instant.now();
         this.errorCode = errorCode;
-        this.details = details;
+        this.details = new HashMap<>(details);
     }
 }

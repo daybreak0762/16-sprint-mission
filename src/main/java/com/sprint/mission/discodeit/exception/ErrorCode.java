@@ -6,8 +6,7 @@ import lombok.Getter;
 public enum ErrorCode {
     // 사용자
     USER_NOT_FOUND(404, "해당 사용자를 찾을 수 없습니다."),
-    DUPLICATE_USER_EMAIL(409, "해당 이메일이 이미 사용중입니다."),
-    DUPLICATE_USER_NAME(409, "해당 이름을 사용중입니다."),
+    DUPLICATE_USER(409, "해당 사용자가 이미 존재합니다."),
 
     // 채널
     CHANNEL_NOT_FOUND(404, "해당 채널을 찾을 수 없습니다."),
