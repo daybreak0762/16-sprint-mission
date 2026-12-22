@@ -8,5 +8,9 @@ spring:
     hibernate:
       ddl-auto: validate
 
+logging:
+  level:
+    root: INFO
+
 server:
   port: ${PORT:8080}
