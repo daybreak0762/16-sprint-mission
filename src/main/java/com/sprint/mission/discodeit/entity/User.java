@@ -1,31 +1,38 @@
 package com.sprint.mission.discodeit.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.sprint.mission.discodeit.entity.base.BaseUpdatableEntity;
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Getter
 @Entity
 @Table(name = "users")
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)  // JPA를 위한 기본 생성자
 public class User extends BaseUpdatableEntity {
 
-  @Column(nullable = false, unique = true)
+  @Column(length = 50, nullable = false, unique = true)
   private String username;
-  @Column(nullable = false, unique = true)
+  @Column(length = 100, nullable = false, unique = true)
   private String email;
-  @Column(nullable = false)
+  @Column(length = 60, nullable = false)
   private String password;
-
-  @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-  @JoinColumn(name = "profile_id")
+  @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  @JoinColumn(name = "profile_id", columnDefinition = "uuid")
   private BinaryContent profile;
-
-  @OneToOne
-  @JoinColumn(name = "user_status_id")
-  private UserStatus userStatus;
+  @JsonManagedReference
+  @Setter(AccessLevel.PROTECTED)
+  @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+  private UserStatus status;
 
   public User(String username, String email, String password, BinaryContent profile) {
     this.username = username;
@@ -34,31 +41,19 @@ public class User extends BaseUpdatableEntity {
     this.profile = profile;
   }
 
-  public void assignUser(UserStatus userStatus) {
-    this.userStatus = userStatus;
-    if(!userStatus.getUser().equals(this)) {
-      userStatus.assignUserStatus(this);
-    }
-  }
-
-  public void update(String newUsername, String newEmail, String newPassword, BinaryContent newProfile) {
-    boolean anyValueUpdated = false;
+  public void update(String newUsername, String newEmail, String newPassword,
+      BinaryContent newProfile) {
     if (newUsername != null && !newUsername.equals(this.username)) {
       this.username = newUsername;
-      anyValueUpdated = true;
     }
     if (newEmail != null && !newEmail.equals(this.email)) {
       this.email = newEmail;
-      anyValueUpdated = true;
     }
     if (newPassword != null && !newPassword.equals(this.password)) {
       this.password = newPassword;
-      anyValueUpdated = true;
     }
-    if (newProfile != null && !newProfile.equals(this.profile)) {
+    if (newProfile != null) {
       this.profile = newProfile;
-      anyValueUpdated = true;
     }
   }
-
 }
