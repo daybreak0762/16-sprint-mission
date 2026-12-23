@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.service.basic;
 import com.sprint.mission.discodeit.dto.data.BinaryContentDto;
 import com.sprint.mission.discodeit.dto.request.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.entity.BinaryContent;
+import com.sprint.mission.discodeit.exception.binarycontent.BinaryContentNotFoundException;
 import com.sprint.mission.discodeit.mapper.BinaryContentMapper;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.service.BinaryContentService;
@@ -68,7 +69,7 @@ public class BasicBinaryContentService implements BinaryContentService {
     log.debug("바이너리 컨텐츠 삭제 요청: binaryContentId={}", binaryContentId);
     if (!binaryContentRepository.existsById(binaryContentId)) {
       log.warn("바이너리 컨텐치 삭세 실패 -> 존재하지 않는 바이너리 컨텐츠: binaryContentId={}", binaryContentId);
-      throw new NoSuchElementException("BinaryContent with id " + binaryContentId + " not found");
+      throw new BinaryContentNotFoundException(binaryContentId);
     }
     binaryContentRepository.deleteById(binaryContentId);
     log.info("바이너리 컨텐츠 삭제 성공: binaryContentId={}", binaryContentId);

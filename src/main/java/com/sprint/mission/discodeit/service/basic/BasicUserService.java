@@ -7,6 +7,8 @@ import com.sprint.mission.discodeit.dto.request.UserUpdateRequest;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.entity.UserStatus;
+import com.sprint.mission.discodeit.exception.user.UserAlreadyExistsException;
+import com.sprint.mission.discodeit.exception.user.UserNotFoundException;
 import com.sprint.mission.discodeit.mapper.UserMapper;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
@@ -47,11 +49,11 @@ public class BasicUserService implements UserService {
 
         if (userRepository.existsByEmail(email)) {
             log.warn("사용자 생성 실패 -> 이메일 중복: email={}", email);
-            throw new IllegalArgumentException("User with email " + email + " already exists");
+            throw new UserAlreadyExistsException("email", email);
         }
         if (userRepository.existsByUsername(username)) {
             log.warn("사용자 생성 실패 -> 사용자 이름 중복: username={}", username);
-            throw new IllegalArgumentException("User with username " + username + " already exists");
+            throw new UserAlreadyExistsException("username", username);
         }
 
         BinaryContent nullableProfile = optionalProfileCreateRequest
@@ -84,7 +86,7 @@ public class BasicUserService implements UserService {
                 .map(userMapper::toDto)
                 .orElseThrow(() -> {
                     log.warn("사용자 탐색 실패 -> 존재하지 않는 아이디: userId={}", userId);
-                    return new NoSuchElementException("User with id " + userId + " not found");
+                    return new UserNotFoundException(userId);
                 });
     }
 
@@ -104,18 +106,18 @@ public class BasicUserService implements UserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> {
                     log.warn("사용자 탐색 실패 -> 존재하지 않는 아이디: userId={}", userId);
-                    return new NoSuchElementException("User with id " + userId + " not found");
+                    return new UserNotFoundException(userId);
                 });
 
         String newUsername = userUpdateRequest.newUsername();
         String newEmail = userUpdateRequest.newEmail();
-        if (userRepository.existsByEmail(newEmail)) {
+        if (userRepository.existsByEmail(newEmail) && newEmail != null && !newEmail.equals(user.getEmail())) {
             log.warn("사용자 수정 실패 -> 이메일 중복: email={}", newEmail);
-            throw new IllegalArgumentException("User with email " + newEmail + " already exists");
+            throw new UserAlreadyExistsException("email", newEmail);
         }
-        if (userRepository.existsByUsername(newUsername)) {
+        if (userRepository.existsByUsername(newUsername) && newUsername != null && !newUsername.equals(user.getUsername())) {
             log.warn("사용자 수정 실패 -> 사용자 이름 중복: username={}", newUsername);
-            throw new IllegalArgumentException("User with username " + newUsername + " already exists");
+            throw new UserAlreadyExistsException("username", newUsername);
         }
 
         BinaryContent nullableProfile = optionalProfileCreateRequest
@@ -146,7 +148,7 @@ public class BasicUserService implements UserService {
         log.debug("사용자 삭제 요청: userId={}", userId);
         if (!userRepository.existsById(userId)) {
             log.warn("사용자 삭제 실패 -> 존재하지 않는 아이디: userId={}", userId);
-            throw new NoSuchElementException("User with id " + userId + " not found");
+            throw new UserNotFoundException(userId);
         }
 
         userRepository.deleteById(userId);

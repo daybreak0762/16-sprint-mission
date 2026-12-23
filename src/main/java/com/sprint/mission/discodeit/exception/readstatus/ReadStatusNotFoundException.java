@@ -7,7 +7,7 @@ import java.util.UUID;
 
 public class ReadStatusNotFoundException extends ReadStatusException {
 
-    public ReadStatusNotFoundException(UUID userId, UUID channelId) {
-        super(ErrorCode.READSTATUS_NOT_FOUND, Map.of("userId", userId, "channelId", channelId));
+    public ReadStatusNotFoundException(UUID readStatusId) {
+        super(ErrorCode.READSTATUS_NOT_FOUND, Map.of("readStatusId", readStatusId));
     }
 }

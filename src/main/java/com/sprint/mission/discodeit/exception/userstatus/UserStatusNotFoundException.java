@@ -7,8 +7,8 @@ import java.util.UUID;
 
 public class UserStatusNotFoundException extends UserStatusException {
 
-    public UserStatusNotFoundException(UUID userId) {
-        super(ErrorCode.USERSTATUS_NOT_FOUND, Map.of("userId", userId));
+    public UserStatusNotFoundException(String field, UUID value) {
+        super(ErrorCode.USERSTATUS_NOT_FOUND, Map.of(field, value));
     }
 
 }
