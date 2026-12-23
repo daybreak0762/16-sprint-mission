@@ -27,7 +27,7 @@ public enum ErrorCode {
     DUPLICATE_USERSTATUS(409, "해당 유저 상태가 이미 존재합니다."),
 
     // 인증
-    PASSWORD_UNCORRECT(400, "로그인에 실패하였습니다.");
+    INVALID_CREDENTIALS(400, "로그인에 실패하였습니다.");
 
     int statusCode;
     String message;
