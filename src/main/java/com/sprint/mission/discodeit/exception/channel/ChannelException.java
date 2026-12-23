@@ -11,6 +11,4 @@ public class ChannelException extends DiscodeitException {
         super(errorCode, details);
     }
 
-    public ChannelException() {
-    }
 }

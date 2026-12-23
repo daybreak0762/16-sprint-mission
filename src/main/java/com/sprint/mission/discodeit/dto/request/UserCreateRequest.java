@@ -6,12 +6,12 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 
 public record UserCreateRequest(
-        @NotNull
+        @NotNull(message = "사용자 이름은 필수 입력 사항입니다.")
         String username,
-        @NotNull
-        @Email
+        @NotNull(message = "사용자 이메일은 필수 입력 사항입니다.")
+        @Email(message = "올바른 이메일 형식이 아닙니다.")
         String email,
-        @NotNull
+        @NotNull(message = "사용자 비밀번호는 필수 입력 사항입니다.")
         @Length(min = 7)
         String password
 ) {}
