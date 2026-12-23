@@ -29,8 +29,8 @@ public enum ErrorCode {
     // 인증
     INVALID_CREDENTIALS(400, "로그인에 실패하였습니다.");
 
-    int statusCode;
-    String message;
+    private final int statusCode;
+    private final String message;
 
     ErrorCode(int code, String message) {
         this.statusCode = code;
