@@ -1,9 +1,14 @@
 package com.sprint.mission.discodeit.dto.request;
 
+import jakarta.validation.constraints.NotNull;
+
 public record BinaryContentCreateRequest(
-    String fileName,
-    String contentType,
-    byte[] bytes
+        @NotNull
+        String fileName,
+        @NotNull
+        String contentType,
+        @NotNull
+        byte[] bytes
 ) {
 
 }

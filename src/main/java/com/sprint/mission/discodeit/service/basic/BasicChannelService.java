@@ -42,7 +42,7 @@ public class BasicChannelService implements ChannelService {
     String name = request.name();
     String description = request.description();
 
-    log.debug("Public 채널 생성 요청: name={}, decription={}", name, description);
+    log.info("Public 채널 생성 요청: name={}, decription={}", name, description);
     Channel channel = new Channel(ChannelType.PUBLIC, name, description);
 
     channelRepository.save(channel);
@@ -55,7 +55,7 @@ public class BasicChannelService implements ChannelService {
   @Override
   public ChannelDto create(PrivateChannelCreateRequest request) {
     Channel channel = new Channel(ChannelType.PRIVATE, null, null);
-    log.debug("Private 채널 성성 요청: participantCount={}, participantId{}",
+    log.info("Private 채널 성성 요청: participantCount={}, participantId{}",
             request.participantIds().size(), request.participantIds());
     channelRepository.save(channel);
 
@@ -96,7 +96,7 @@ public class BasicChannelService implements ChannelService {
   public ChannelDto update(UUID channelId, PublicChannelUpdateRequest request) {
     String newName = request.newName();
     String newDescription = request.newDescription();
-    log.debug("채널 수정 요청: channelId={}, newName={}, newDescription={}",
+    log.info("채널 수정 요청: channelId={}, newName={}, newDescription={}",
             channelId, request.newName(), request.newDescription());
     Channel channel = channelRepository.findById(channelId)
         .orElseThrow(() -> {
@@ -115,7 +115,7 @@ public class BasicChannelService implements ChannelService {
   @Transactional
   @Override
   public void delete(UUID channelId) {
-    log.debug("채널 삭제 요청: channelId={}", channelId);
+    log.info("채널 삭제 요청: channelId={}", channelId);
     if (!channelRepository.existsById(channelId)) {
       log.warn("채널 삭제 실패 -> 존재하지 않는 채널 아이디: channelId={}", channelId);
       throw new ChannelNotFoundException(channelId);

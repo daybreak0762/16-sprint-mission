@@ -55,7 +55,7 @@ public class BasicMessageService implements MessageService {
                              List<BinaryContentCreateRequest> binaryContentCreateRequests) {
         UUID channelId = messageCreateRequest.channelId();
         UUID authorId = messageCreateRequest.authorId();
-        log.debug("메세지 생성 요청: channelId={}, authorId={}, contentLength={}, attachmentCount={}",
+        log.info("메세지 생성 요청: channelId={}, authorId={}, contentLength={}, attachmentCount={}",
                 channelId, authorId,
                 messageCreateRequest.content() == null ? 0 : messageCreateRequest.content().length(),
                 binaryContentCreateRequests.size()
@@ -131,7 +131,7 @@ public class BasicMessageService implements MessageService {
     @Override
     public MessageDto update(UUID messageId, MessageUpdateRequest request) {
         String newContent = request.newContent();
-        log.debug("메세지 수정 요청: contentLength={}",
+        log.info("메세지 수정 요청: contentLength={}",
                 newContent == null ? 0 : newContent.length());
 
         Message message = messageRepository.findById(messageId)
@@ -148,6 +148,7 @@ public class BasicMessageService implements MessageService {
     @Transactional
     @Override
     public void delete(UUID messageId) {
+        log.info("메세지 삭제 요청: messageId={}", messageId);
         if (!messageRepository.existsById(messageId)) {
             log.warn("메세지 삭제 실패 -> 메세지 아이디가 존재하지 않음: messageId={}", messageId);
             throw new MessageNotFoundException(messageId);

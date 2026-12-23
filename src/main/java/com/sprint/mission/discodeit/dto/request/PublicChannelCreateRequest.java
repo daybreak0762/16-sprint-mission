@@ -1,8 +1,12 @@
 package com.sprint.mission.discodeit.dto.request;
 
+import jakarta.validation.constraints.NotNull;
+
 public record PublicChannelCreateRequest(
-    String name,
-    String description
+        @NotNull
+        String name,
+        @NotNull
+        String description
 ) {
 
 }

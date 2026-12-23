@@ -45,7 +45,7 @@ public class BasicUserService implements UserService {
                           Optional<BinaryContentCreateRequest> optionalProfileCreateRequest) {
         String username = userCreateRequest.username();
         String email = userCreateRequest.email();
-        log.debug("사용자 생성 요청 : username={}, email={}", username, email);
+        log.info("사용자 생성 요청 : username={}, email={}", username, email);
 
         if (userRepository.existsByEmail(email)) {
             log.warn("사용자 생성 실패 -> 이메일 중복: email={}", email);
@@ -81,7 +81,7 @@ public class BasicUserService implements UserService {
 
     @Override
     public UserDto find(UUID userId) {
-        log.debug("사용자 단건 조회: userId={}", userId);
+        log.info("사용자 단건 조회: userId={}", userId);
         return userRepository.findById(userId)
                 .map(userMapper::toDto)
                 .orElseThrow(() -> {
@@ -102,7 +102,7 @@ public class BasicUserService implements UserService {
     @Override
     public UserDto update(UUID userId, UserUpdateRequest userUpdateRequest,
                           Optional<BinaryContentCreateRequest> optionalProfileCreateRequest) {
-        log.debug("사용자 수정 요청: userId={}, newUsername={}, newEmail={}", userId, userUpdateRequest.newUsername(), userUpdateRequest.newEmail());
+        log.info("사용자 수정 요청: userId={}, newUsername={}, newEmail={}", userId, userUpdateRequest.newUsername(), userUpdateRequest.newEmail());
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> {
                     log.warn("사용자 탐색 실패 -> 존재하지 않는 아이디: userId={}", userId);
@@ -145,7 +145,7 @@ public class BasicUserService implements UserService {
     @Transactional
     @Override
     public void delete(UUID userId) {
-        log.debug("사용자 삭제 요청: userId={}", userId);
+        log.info("사용자 삭제 요청: userId={}", userId);
         if (!userRepository.existsById(userId)) {
             log.warn("사용자 삭제 실패 -> 존재하지 않는 아이디: userId={}", userId);
             throw new UserNotFoundException(userId);

@@ -3,10 +3,15 @@ package com.sprint.mission.discodeit.dto.request;
 import java.time.Instant;
 import java.util.UUID;
 
+import jakarta.validation.constraints.NotNull;
+
 public record ReadStatusCreateRequest(
-    UUID userId,
-    UUID channelId,
-    Instant lastReadAt
+        @NotNull
+        UUID userId,
+        @NotNull
+        UUID channelId,
+        @NotNull
+        Instant lastReadAt
 ) {
 
 }
