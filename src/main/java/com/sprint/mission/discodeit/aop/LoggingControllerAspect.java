@@ -11,7 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 @Component
 @Aspect
 public class LoggingControllerAspect {
-    @Around("execution(public * com.sprint.mission.discodeit.service..*.*(..))")
+    @Around("execution(public * com.sprint.mission.discodeit.controller..*.*(..))")
     public Object logExecution(ProceedingJoinPoint joinPoint)
             throws Throwable {
 
