@@ -47,14 +47,14 @@ public class UserController implements UserApi {
       @Valid @RequestPart("userCreateRequest") UserCreateRequest userCreateRequest,
       @RequestPart(value = "profile", required = false) MultipartFile profile
   ) {
-    log.info("사용자 생성 API 요청: username={}, email={}, hasProfile={}",
+    log.debug("사용자 생성 API 요청: username={}, email={}, hasProfile={}",
             userCreateRequest.username(), userCreateRequest.email(),
             profile != null && !profile.isEmpty());
     Optional<BinaryContentCreateRequest> profileRequest = Optional.ofNullable(profile)
         .flatMap(this::resolveProfileRequest);
     UserDto createdUser = userService.create(userCreateRequest, profileRequest);
 
-    log.info("사용자 생성 API 응답: userId={}", createdUser.id());
+    log.debug("사용자 생성 API 응답: userId={}", createdUser.id());
     return ResponseEntity
         .status(HttpStatus.CREATED)
         .body(createdUser);
@@ -70,13 +70,13 @@ public class UserController implements UserApi {
       @Valid @RequestPart("userUpdateRequest") UserUpdateRequest userUpdateRequest,
       @RequestPart(value = "profile", required = false) MultipartFile profile
   ) {
-    log.info("사용자 수정 API 요청: userId={}, newEmail={}, newName={}",
+    log.debug("사용자 수정 API 요청: userId={}, newEmail={}, newName={}",
             userId, userUpdateRequest.newEmail(), userUpdateRequest.newUsername());
     Optional<BinaryContentCreateRequest> profileRequest = Optional.ofNullable(profile)
         .flatMap(this::resolveProfileRequest);
     UserDto updatedUser = userService.update(userId, userUpdateRequest, profileRequest);
 
-    log.info("사용자 수정 API 응답: userId={}", userId);
+    log.debug("사용자 수정 API 응답: userId={}", userId);
     return ResponseEntity
         .status(HttpStatus.OK)
         .body(updatedUser);
@@ -85,9 +85,9 @@ public class UserController implements UserApi {
   @DeleteMapping(path = "{userId}")
   @Override
   public ResponseEntity<Void> delete(@PathVariable("userId") UUID userId) {
-    log.info("사용자 삭제 API 요청: userId={}", userId);
+    log.debug("사용자 삭제 API 요청: userId={}", userId);
     userService.delete(userId);
-    log.info("사용자 삭제 API 응답: userId={}", userId);
+    log.debug("사용자 삭제 API 응답: userId={}", userId);
     return ResponseEntity
         .status(HttpStatus.NO_CONTENT)
         .build();

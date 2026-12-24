@@ -11,6 +11,8 @@ import java.util.UUID;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -23,6 +25,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+@Slf4j
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/channels")
@@ -32,7 +35,10 @@ public class ChannelController implements ChannelApi {
 
   @PostMapping(path = "public")
   public ResponseEntity<ChannelDto> create(@Valid @RequestBody PublicChannelCreateRequest request) {
+    log.debug("Public 채널 생성 API 요청: channelName={}, description={}",
+            request.name(), request.description());
     ChannelDto createdChannel = channelService.create(request);
+    log.debug("Public 채널 생성 API 응답: channelId={}", createdChannel.id());
     return ResponseEntity
         .status(HttpStatus.CREATED)
         .body(createdChannel);
@@ -40,7 +46,9 @@ public class ChannelController implements ChannelApi {
 
   @PostMapping(path = "private")
   public ResponseEntity<ChannelDto> create(@Valid @RequestBody PrivateChannelCreateRequest request) {
+    log.debug("Private 채널 생성 API 요청: participants{}", request.participantIds());
     ChannelDto createdChannel = channelService.create(request);
+    log.debug("Private 채널 생성 API 응답: channelId={}", createdChannel.id());
     return ResponseEntity
         .status(HttpStatus.CREATED)
         .body(createdChannel);
@@ -49,7 +57,10 @@ public class ChannelController implements ChannelApi {
   @PatchMapping(path = "{channelId}")
   public ResponseEntity<ChannelDto> update(@PathVariable("channelId") UUID channelId,
                                            @Valid @RequestBody PublicChannelUpdateRequest request) {
+    log.debug("채널 수정 API 요청: channelId={}, newName={}, newDescription={}",
+            channelId, request.newName(), request.newDescription());
     ChannelDto updatedChannel = channelService.update(channelId, request);
+    log.debug("채널 수정 API 응답: channelId={}", updatedChannel.id());
     return ResponseEntity
         .status(HttpStatus.OK)
         .body(updatedChannel);
@@ -57,7 +68,9 @@ public class ChannelController implements ChannelApi {
 
   @DeleteMapping(path = "{channelId}")
   public ResponseEntity<Void> delete(@PathVariable("channelId") UUID channelId) {
+    log.debug("채널 삭제 API 요청: channelId={}", channelId);
     channelService.delete(channelId);
+    log.debug("채널 삭제 API 응답: chnnaelId={}", channelId);
     return ResponseEntity
         .status(HttpStatus.NO_CONTENT)
         .build();
