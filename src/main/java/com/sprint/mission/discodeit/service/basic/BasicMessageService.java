@@ -63,7 +63,7 @@ public class BasicMessageService implements MessageService {
 
         Channel channel = channelRepository.findById(channelId)
                 .orElseThrow(() -> {
-                    log.warn("메세지 생성 실패 -> 해당 채널 아이다가 존재하지 않음: channelId={}", channelId);
+                    log.warn("메세지 생성 실패 -> 해당 채널 아이디가 존재하지 않음: channelId={}", channelId);
                     return new ChannelNotFoundException(channelId);
                 });
         User author = userRepository.findById(authorId)

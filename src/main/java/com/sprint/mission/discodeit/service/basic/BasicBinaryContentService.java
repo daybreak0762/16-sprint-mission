@@ -43,7 +43,7 @@ public class BasicBinaryContentService implements BinaryContentService {
     binaryContentRepository.save(binaryContent);
     binaryContentStorage.put(binaryContent.getId(), bytes);
 
-    log.info("메세지 생성 성공: contentId={}, fileName={}",
+    log.info("파일 업로드 성공: contentId={}, fileName={}",
             binaryContent.getId(), binaryContent.getFileName());
     return binaryContentMapper.toDto(binaryContent);
   }
@@ -52,8 +52,7 @@ public class BasicBinaryContentService implements BinaryContentService {
   public BinaryContentDto find(UUID binaryContentId) {
     return binaryContentRepository.findById(binaryContentId)
         .map(binaryContentMapper::toDto)
-        .orElseThrow(() -> new NoSuchElementException(
-            "BinaryContent with id " + binaryContentId + " not found"));
+        .orElseThrow(() -> new BinaryContentNotFoundException(binaryContentId));
   }
 
   @Override
@@ -68,7 +67,7 @@ public class BasicBinaryContentService implements BinaryContentService {
   public void delete(UUID binaryContentId) {
     log.debug("바이너리 컨텐츠 삭제 요청: binaryContentId={}", binaryContentId);
     if (!binaryContentRepository.existsById(binaryContentId)) {
-      log.warn("바이너리 컨텐치 삭세 실패 -> 존재하지 않는 바이너리 컨텐츠: binaryContentId={}", binaryContentId);
+      log.warn("바이너리 컨텐츠 삭제 실패 -> 존재하지 않는 바이너리 컨텐츠: binaryContentId={}", binaryContentId);
       throw new BinaryContentNotFoundException(binaryContentId);
     }
     binaryContentRepository.deleteById(binaryContentId);

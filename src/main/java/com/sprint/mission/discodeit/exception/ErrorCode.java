@@ -17,6 +17,7 @@ public enum ErrorCode {
 
     // 첨부파일
     CONTENT_NOT_FOUND(404, "해당 파일을 찾을 수 없습니다."),
+    DUPLICATE_CONTENT(409, "해당 파일이 이미 존재합니다."),
 
     // 읽음 상태
     READSTATUS_NOT_FOUND(404, "해당 읽음 상태를 찾을 수 없습니다."),

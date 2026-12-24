@@ -79,7 +79,7 @@ public class MessageController implements MessageApi {
     log.debug("메세지 수정 API 요청: messageId={}, newContent={}",
             messageId, request.newContent());
     MessageDto updatedMessage = messageService.update(messageId, request);
-    log.debug("메세지 수정 API 응답: meesageId={}", messageId);
+    log.debug("메세지 수정 API 응답: messageId={}", messageId);
     return ResponseEntity
         .status(HttpStatus.OK)
         .body(updatedMessage);
@@ -87,9 +87,9 @@ public class MessageController implements MessageApi {
 
   @DeleteMapping(path = "{messageId}")
   public ResponseEntity<Void> delete(@PathVariable("messageId") UUID messageId) {
-    log.debug("메세지 삭제 API 요청: meesageId={}", messageId);
+    log.debug("메세지 삭제 API 요청: messageId={}", messageId);
     messageService.delete(messageId);
-    log.debug("메세지 삭제 API 응답: meesageId={}", messageId);
+    log.debug("메세지 삭제 API 응답: messageId={}", messageId);
     return ResponseEntity
         .status(HttpStatus.NO_CONTENT)
         .build();

@@ -42,7 +42,7 @@ public class BasicChannelService implements ChannelService {
     String name = request.name();
     String description = request.description();
 
-    log.info("Public 채널 생성 요청: name={}, decription={}", name, description);
+    log.info("Public 채널 생성 요청: name={}, description={}", name, description);
     Channel channel = new Channel(ChannelType.PUBLIC, name, description);
 
     channelRepository.save(channel);
@@ -55,7 +55,7 @@ public class BasicChannelService implements ChannelService {
   @Override
   public ChannelDto create(PrivateChannelCreateRequest request) {
     Channel channel = new Channel(ChannelType.PRIVATE, null, null);
-    log.info("Private 채널 성성 요청: participantCount={}, participantId{}",
+    log.info("Private 채널 생성 요청: participantCount={}, participantIds={}",
             request.participantIds().size(), request.participantIds());
     channelRepository.save(channel);
 
@@ -100,14 +100,14 @@ public class BasicChannelService implements ChannelService {
             channelId, request.newName(), request.newDescription());
     Channel channel = channelRepository.findById(channelId)
         .orElseThrow(() -> {
-              log.warn("채널 삭제 실패 -> 존재하지 않는 채널 아이디: channelId={}", channelId);
+              log.warn("채널 수정 실패 -> 존재하지 않는 채널 아이디: channelId={}", channelId);
               return new ChannelNotFoundException(channelId);
             });
     if (channel.getType().equals(ChannelType.PRIVATE)) {
       throw new PrivateChannelUpdateException(channelId);
     }
     channel.update(newName, newDescription);
-    log.info("채널 수정 성공: channlId={}, name={}, description={}",
+    log.info("채널 수정 성공: channelId={}, name={}, description={}",
             channelId, channel.getName(), channel.getDescription());
     return channelMapper.toDto(channel);
   }

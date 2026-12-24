@@ -46,7 +46,7 @@ public class ChannelController implements ChannelApi {
 
   @PostMapping(path = "private")
   public ResponseEntity<ChannelDto> create(@Valid @RequestBody PrivateChannelCreateRequest request) {
-    log.debug("Private 채널 생성 API 요청: participants{}", request.participantIds());
+    log.debug("Private 채널 생성 API 요청: participantIds{}", request.participantIds());
     ChannelDto createdChannel = channelService.create(request);
     log.debug("Private 채널 생성 API 응답: channelId={}", createdChannel.id());
     return ResponseEntity
@@ -70,7 +70,7 @@ public class ChannelController implements ChannelApi {
   public ResponseEntity<Void> delete(@PathVariable("channelId") UUID channelId) {
     log.debug("채널 삭제 API 요청: channelId={}", channelId);
     channelService.delete(channelId);
-    log.debug("채널 삭제 API 응답: chnnaelId={}", channelId);
+    log.debug("채널 삭제 API 응답: channelId={}", channelId);
     return ResponseEntity
         .status(HttpStatus.NO_CONTENT)
         .build();
